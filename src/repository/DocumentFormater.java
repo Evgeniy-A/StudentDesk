@@ -1,4 +1,4 @@
-package service;
+package repository;
 
 import domain.DocumentData;
 import domain.GradKey;
@@ -12,18 +12,18 @@ import java.io.StringWriter;
 import java.util.Map;
 
 
-public class DocumentGenerator {
-    private final StudentGroupManager studentGroupManager;
+public class DocumentFormater {
+    private final DocumentData documentData;
 
-    public DocumentGenerator(StudentGroupManager studentGroupManager) {
-        this.studentGroupManager = studentGroupManager;
+    public DocumentFormater(DocumentData documentData) {
+        this.documentData = documentData;
     }
 
     // Джейсон для работы в качестве БД (хранит только id вида: id студент_id предмета оценка)
-    public String generateJson(DocumentData data) {
+    public String generateJsonGrades() {
         JsonObjectBuilder builder = Json.createObjectBuilder();
 
-        for (Map.Entry<GradKey, Integer> entry : data.grades().entrySet()) {
+        for (Map.Entry<GradKey, Integer> entry : documentData.getGradeRepository().getGrades().entrySet()) {
             GradKey key = entry.getKey();
             builder.add(key.studentId().toString() + "_" + key.subjectID(),
                     entry.getValue() != null ? entry.getValue() : 0);
@@ -38,13 +38,13 @@ public class DocumentGenerator {
         return sw.toString();
     }
 
-    public String generateReadablyString(DocumentData data) {
+    public String generateReadablyStringGrades() {
         StringBuilder result = new StringBuilder();
 
-        for (Map.Entry<GradKey, Integer> entry : data.grades().entrySet()) {
+        for (Map.Entry<GradKey, Integer> entry : documentData.getGradeRepository().getGrades().entrySet()) {
             GradKey key = entry.getKey();
 
-            Student student = studentGroupManager.foundStudentById(key.studentId());
+            Student student = documentData.getStudentGroupRepository().foundStudentById(key.studentId());
             String subject = Subject.getRussianNameById(key.subjectID());
             int grade = entry.getValue();
 
