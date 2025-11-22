@@ -1,39 +1,35 @@
 package domain;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
-public abstract class Document<ItemKey, ItemValue> {
-    protected UUID id;
-    protected String title;
-    protected byte[] encryptedContent;
-    protected String passwordHash;
-    protected LocalDateTime createdAt;
-    protected LocalDateTime modifiedAt;
+public class Document {
+    private UUID id = UUID.randomUUID();
+    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime modifiedAt = LocalDateTime.now();
+    private DocumentData docData;
+    private String title;
+    private String passwordHash;
 
-    protected Map<ItemKey, ItemValue> content = new HashMap<>();
-
-    public Document(UUID id, String title, byte[] encryptedContent, String passwordHash) {
-        this.id = id;
+    public Document(DocumentData docData, String title, String passwordHash) {
+        this.docData = docData;
         this.title = title;
-        this.encryptedContent = encryptedContent;
         this.passwordHash = passwordHash;
-        this.createdAt = LocalDateTime.now();
-        this.modifiedAt = LocalDateTime.now();
     }
 
-    public void setEncryptedContent(byte[] encryptedContent) {
-        this.encryptedContent = encryptedContent;
-        this.modifiedAt = LocalDateTime.now();
+    public UUID getId() {
+        return id;
     }
 
-    public void addContent(ItemKey key, ItemValue value) {
-        content.put(key, value);
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public ItemValue getValue(ItemKey key) {
-        return content.get(key);
+    public LocalDateTime getModifiedAt() {
+        return modifiedAt;
+    }
+
+    public String getTitle() {
+        return title;
     }
 }
